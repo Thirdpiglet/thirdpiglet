@@ -28,6 +28,7 @@ a { color: var(--brick); }
 :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
 .hulp { grid-column: 1 / -1; padding: 1rem 1.15rem; border-left: 4px solid var(--brick); border-radius: 4px; background: color-mix(in srgb, var(--brick) 10%, var(--bg)); }
 .hulp ol { margin: .5rem 0 .75rem; }
+.hulp p { margin-top: .5rem; }
 .soon { color: var(--muted); font-weight: 600; }
 section { padding: 2.5rem 0 0; }
 ol { margin: 0 0 1rem; padding-left: 1.4rem; }
