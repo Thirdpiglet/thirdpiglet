@@ -7,47 +7,7 @@
 <meta name="description" content="Android-apps van Third Piglet, voor familie en vrienden.">
 <title>Third Piglet</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a8432f' d='M2 5h17v10H2zM21 5h9v10h-9zM2 17h9v10H2zM13 17h17v10H13z'/%3E%3C/svg%3E">
-<style>
-  :root {
-    color-scheme: light dark;
-    --bg: #f4f5f2; --text: #20272b; --muted: #59646a; --line: #cfd5d2;
-    --brick: #a8432f; --on-brick: #fff;
-  }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #171c1f; --text: #e8ecea; --muted: #a3afb3; --line: #364045;
-      --brick: #ee8f78; --on-brick: #2b0f08;
-    }
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
-  main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
-  header { padding: 3rem 0 2rem; }
-  .bricks { display: block; width: 4.5rem; color: var(--brick); margin-bottom: 1.25rem; }
-  h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .6rem; }
-  h2 { font-size: 1.35rem; margin: 0 0 .75rem; }
-  h3 { font-size: 1.2rem; margin: 0; }
-  p { margin: 0; }
-  header p { color: var(--muted); max-width: 32rem; }
-  #apps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brick); }
-  #apps li { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
-  .meta { color: var(--muted); font-size: .925rem; margin-top: .35rem; }
-  .button { display: inline-block; padding: .7rem 1.15rem; border-radius: 4px; background: var(--brick); color: var(--on-brick); font-weight: 650; text-decoration: none; text-align: center; }
-  .button:hover { text-decoration: underline; }
-  a { color: var(--brick); }
-  :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  .soon { color: var(--muted); font-weight: 600; }
-  section { padding: 2.5rem 0 0; }
-  ol { margin: 0 0 1rem; padding-left: 1.4rem; }
-  li + li { margin-top: .4rem; }
-  section p + p { margin-top: .75rem; }
-  footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .925rem; }
-  @media (max-width: 34rem) {
-    header { padding-top: 2rem; }
-    #apps li { grid-template-columns: 1fr; gap: .9rem; }
-    .button { display: block; }
-  }
-</style>
+<link rel="stylesheet" href="/stijl.css">
 </head>
 <body>
 <main>
@@ -88,7 +48,8 @@
     {
       naam: "TofFotoEdit",
       beschrijving: "Knip stukken uit foto's, haal de achtergrond weg of zet foto's op elkaar.",
-      versie: "2.7", android: "10", grootte: "", apk: ""
+      versie: "2.7", android: "10", grootte: "", apk: "",
+      uitleg: "/toffotoedit/"
     },
     {
       naam: "TofNotes",
@@ -120,6 +81,14 @@
     const meta = ["Android " + app.android + " of nieuwer"];
     if (app.apk) meta.unshift("Versie " + app.versie, app.grootte);
     info.append(maak("h3", app.naam), maak("p", app.beschrijving), maak("p", meta.join(", "), "meta"));
+    if (app.uitleg) {
+      const link = maak("a", "Uitleg en filmpje");
+      link.href = app.uitleg;
+      link.setAttribute("aria-label", "Uitleg en filmpje van " + app.naam);
+      const regel = maak("p", "", "meta");
+      regel.append(link);
+      info.append(regel);
+    }
 
     const actie = app.apk ? maak("a", "Download", "button") : maak("span", "Binnenkort", "soon");
     if (app.apk) {

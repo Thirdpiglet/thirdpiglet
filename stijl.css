@@ -1,0 +1,49 @@
+:root {
+  color-scheme: light dark;
+  --bg: #f4f5f2; --text: #20272b; --muted: #59646a; --line: #cfd5d2;
+  --brick: #a8432f; --on-brick: #fff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #171c1f; --text: #e8ecea; --muted: #a3afb3; --line: #364045;
+    --brick: #ee8f78; --on-brick: #2b0f08;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
+main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+header { padding: 3rem 0 2rem; }
+.bricks { display: block; width: 4.5rem; color: var(--brick); margin-bottom: 1.25rem; }
+h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .6rem; }
+h2 { font-size: 1.35rem; margin: 0 0 .75rem; }
+h3 { font-size: 1.2rem; margin: 0; }
+p { margin: 0; }
+header p { color: var(--muted); max-width: 32rem; }
+#apps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brick); }
+#apps li { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+.meta { color: var(--muted); font-size: .925rem; margin-top: .35rem; }
+.button { display: inline-block; padding: .7rem 1.15rem; border-radius: 4px; background: var(--brick); color: var(--on-brick); font-weight: 650; text-decoration: none; text-align: center; }
+.button:hover { text-decoration: underline; }
+a { color: var(--brick); }
+:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+.soon { color: var(--muted); font-weight: 600; }
+section { padding: 2.5rem 0 0; }
+ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+li + li { margin-top: .4rem; }
+section p + p { margin-top: .75rem; }
+section p + ol { margin-top: .75rem; }
+footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .925rem; }
+@media (max-width: 34rem) {
+  header { padding-top: 2rem; }
+  #apps li { grid-template-columns: 1fr; gap: .9rem; }
+  .button { display: block; }
+}
+
+/* Pagina per app */
+.back { display: inline-block; margin-bottom: 1.5rem; }
+#apps .meta a { white-space: nowrap; }
+.film { display: block; width: min(100%, 20rem, 39.6vh); height: auto; aspect-ratio: 720 / 1546; margin: 0 auto; border-radius: 8px; background: #14191d; }
+.shot { display: block; width: 100%; max-width: 15rem; height: auto; margin: .9rem 0 1.5rem; border-radius: 8px; }
+ul.plain { margin: 0 0 1rem; padding-left: 1.2rem; }
+li > ul { margin-top: .4rem; padding-left: 1.2rem; }
+[hidden] { display: none !important; }
