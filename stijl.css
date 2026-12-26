@@ -41,7 +41,7 @@ footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-
 
 /* Pagina per app */
 .back { display: inline-block; margin-bottom: 1.5rem; }
-#apps .meta a { white-space: nowrap; }
+.links { display: flex; flex-wrap: wrap; gap: .35rem 1.25rem; }
 .film { display: block; width: min(100%, 20rem, 39.6vh); height: auto; aspect-ratio: 720 / 1546; margin: 0 auto; border-radius: 8px; background: #14191d; }
 .shot { display: block; width: 100%; max-width: 15rem; height: auto; margin: .9rem 0 1.5rem; border-radius: 8px; }
 ul.plain { margin: 0 0 1rem; padding-left: 1.2rem; }

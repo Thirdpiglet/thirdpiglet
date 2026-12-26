@@ -38,6 +38,8 @@
   // Nieuwe versie? Maak eerst de release op GitHub en pas dan versie en apk hier aan.
   // Is apk leeg, dan staat er "Binnenkort".
   const releases = "https://github.com/Thirdpiglet/thirdpiglet/releases/download/";
+  // Google Formulier; de naam van de app moet daar precies zo in de lijst staan.
+  const ideeen = "https://docs.google.com/forms/d/e/1FAIpQLScnOtKEXaHKMnH8JiR5D0iz4NuQF17i7R6uZxltcg3N0v_QKw/viewform?usp=pp_url&entry.1292826157=";
   const apps = [
     {
       naam: "TofCalendar",
@@ -82,14 +84,16 @@
     const meta = ["Android " + app.android + " of nieuwer"];
     if (app.apk) meta.unshift("Versie " + app.versie, app.grootte);
     info.append(maak("h3", app.naam), maak("p", app.beschrijving), maak("p", meta.join(", "), "meta"));
-    if (app.uitleg) {
-      const link = maak("a", "Uitleg en filmpje");
-      link.href = app.uitleg;
-      link.setAttribute("aria-label", "Uitleg en filmpje van " + app.naam);
-      const regel = maak("p", "", "meta");
-      regel.append(link);
-      info.append(regel);
-    }
+    const links = maak("p", "", "meta links");
+    const voegLinkToe = (tekst, adres, label) => {
+      const link = maak("a", tekst);
+      link.href = adres;
+      link.setAttribute("aria-label", label);
+      links.append(link);
+    };
+    if (app.uitleg) voegLinkToe("Uitleg en filmpje", app.uitleg, "Uitleg en filmpje van " + app.naam);
+    voegLinkToe("Idee doorgeven", ideeen + encodeURIComponent(app.naam), "Idee doorgeven voor " + app.naam);
+    info.append(links);
 
     const actie = app.apk ? maak("a", "Download", "button") : maak("span", "Binnenkort", "soon");
     if (app.apk) {
