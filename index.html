@@ -24,7 +24,7 @@
     <h2 id="installeren">Zo installeer je een app</h2>
     <ol>
       <li>Open deze pagina op je Android-telefoon en tik op Download.</li>
-      <li>Wacht even. Het ophalen kan een minuut of langer duren, en soms zie je intussen niets gebeuren.</li>
+      <li>Wacht even. Het downloaden kan een minuut of langer duren. Het gaat door, ook als het berichtje daarover verdwijnt.</li>
       <li>Zie je "Bestand kan schadelijk zijn"? Die waarschuwing geeft je browser bij apps van buiten de Play Store. Controleer of er thirdpiglet.nl staat en kies Toch downloaden.</li>
       <li>Veeg van de bovenrand naar beneden en tik op de melding van de download. Geen melding? Tik in je browser op het menu (drie puntjes of streepjes) en kies Downloads.</li>
       <li>Tik op het bestand. De naam eindigt op .apk.</li>
@@ -136,7 +136,7 @@
         ]) stappen.append(maak("li", stap));
         const meer = maak("a", "Lukt het niet? Bekijk alle stappen");
         meer.href = "#installeren";
-        const uitleg = "Dit kan een minuut of langer duren (" + app.grootte + "). Je ziet intussen misschien niets gebeuren. Blijf op deze pagina en tik niet nog een keer op Download.";
+        const uitleg = "Dit kan een minuut of langer duren (" + app.grootte + "). Het berichtje dat het downloaden begint, verdwijnt snel, maar het downloaden gaat gewoon door. Wacht op deze pagina tot je browser iets vraagt of meldt, en tik niet nog een keer op Download.";
         hulp.append(maak("strong", "Even geduld, je browser haalt de app op."), maak("p", uitleg), maak("p", "Daarna:"), stappen, meer);
         hulp.hidden = false;
       });
