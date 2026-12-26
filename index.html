@@ -31,6 +31,7 @@
       <li>Vraagt Android om toestemming? Sta je browser dan toe om apps te installeren.</li>
       <li>Houdt je Samsung het tegen? Zet dan bij Instellingen, Beveiliging en privacy, "Automatische blokkering" even uit en na het installeren weer aan.</li>
       <li>Tik op Installeren.</li>
+      <li>Vraagt Google Play Protect om een scan? Kies App scannen. Google kent de app nog niet en controleert hem eerst. Daarna kun je verder met installeren.</li>
     </ol>
     <p>Bijwerken gaat net zo: download de nieuwe versie en installeer die over de oude heen.</p>
     <p>Lukt bijwerken niet? Maak eerst een back-up in de app. Verwijder je de app, dan ben je anders je gegevens kwijt.</p>
@@ -132,7 +133,8 @@
           'Zie je "Bestand kan schadelijk zijn"? Die waarschuwing geeft je browser bij apps van buiten de Play Store. Controleer of er thirdpiglet.nl staat en kies Toch downloaden.',
           "Veeg van de bovenrand van je scherm naar beneden en tik op de melding van de download.",
           "Geen melding? Tik in je browser op het menu (drie puntjes of streepjes) en kies Downloads.",
-          "Tik op " + app.apk.split("/").pop() + " en daarna op Installeren."
+          "Tik op " + app.apk.split("/").pop() + " en daarna op Installeren.",
+          "Vraagt Google Play Protect om een scan? Kies App scannen. Google kent deze app nog niet en controleert hem eerst. Daarna kun je verder met installeren."
         ]) stappen.append(maak("li", stap));
         const meer = maak("a", "Lukt het niet? Bekijk alle stappen");
         meer.href = "#installeren";
