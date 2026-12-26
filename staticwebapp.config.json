@@ -1,5 +1,6 @@
 {
   "mimeTypes": {
-    ".apk": "application/vnd.android.package-archive"
+    ".apk": "application/vnd.android.package-archive",
+    ".mp4": "video/mp4"
   }
 }
