@@ -19,6 +19,7 @@ h2 { font-size: 1.35rem; margin: 0 0 .75rem; }
 h3 { font-size: 1.2rem; margin: 0; }
 p { margin: 0; }
 header p { color: var(--muted); max-width: 32rem; }
+header p + p { margin-top: .6rem; }
 #apps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brick); }
 #apps > li { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
 .meta { color: var(--muted); font-size: .925rem; margin-top: .35rem; }
