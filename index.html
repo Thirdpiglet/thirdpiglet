@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Android-apps van Third Piglet, voor familie en vrienden.">
+<title>Third Piglet</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23a8432f' d='M2 5h17v10H2zM21 5h9v10h-9zM2 17h9v10H2zM13 17h17v10H13z'/%3E%3C/svg%3E">
+<style>
+  :root {
+    color-scheme: light dark;
+    --bg: #f4f5f2; --text: #20272b; --muted: #59646a; --line: #cfd5d2;
+    --brick: #a8432f; --on-brick: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171c1f; --text: #e8ecea; --muted: #a3afb3; --line: #364045;
+      --brick: #ee8f78; --on-brick: #2b0f08;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 1.0625rem/1.55 system-ui, sans-serif; }
+  main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
+  header { padding: 3rem 0 2rem; }
+  .bricks { display: block; width: 4.5rem; color: var(--brick); margin-bottom: 1.25rem; }
+  h1 { font-size: 2.5rem; line-height: 1.1; letter-spacing: -.02em; margin: 0 0 .6rem; }
+  h2 { font-size: 1.35rem; margin: 0 0 .75rem; }
+  h3 { font-size: 1.2rem; margin: 0; }
+  p { margin: 0; }
+  header p { color: var(--muted); max-width: 32rem; }
+  #apps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brick); }
+  #apps li { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+  .meta { color: var(--muted); font-size: .925rem; margin-top: .35rem; }
+  .button { display: inline-block; padding: .7rem 1.15rem; border-radius: 4px; background: var(--brick); color: var(--on-brick); font-weight: 650; text-decoration: none; text-align: center; }
+  .button:hover { text-decoration: underline; }
+  a { color: var(--brick); }
+  :focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
+  .soon { color: var(--muted); font-weight: 600; }
+  section { padding: 2.5rem 0 0; }
+  ol { margin: 0 0 1rem; padding-left: 1.4rem; }
+  li + li { margin-top: .4rem; }
+  section p + p { margin-top: .75rem; }
+  footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .925rem; }
+  @media (max-width: 34rem) {
+    header { padding-top: 2rem; }
+    #apps li { grid-template-columns: 1fr; gap: .9rem; }
+    .button { display: block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <svg class="bricks" viewBox="0 0 72 34" fill="currentColor" aria-hidden="true"><path d="M0 0h34v10H0zM37 0h35v10H37zM0 12h16v10H0zM19 12h34v10H19zM56 12h16v10H56zM0 24h34v10H0zM37 24h35v10H37z"/></svg>
+    <h1>Third Piglet</h1>
+    <p>Zelfgemaakte Android-apps voor familie en vrienden.</p>
+  </header>
+
+  <ul id="apps"></ul>
+  <noscript><p>Zet JavaScript aan om de apps te zien, of ga naar de <a href="https://github.com/Thirdpiglet/thirdpiglet/releases">downloads op GitHub</a>.</p></noscript>
+
+  <section>
+    <h2>Zo installeer je een app</h2>
+    <ol>
+      <li>Open deze pagina op je Android-telefoon en tik op Download.</li>
+      <li>Open het bestand als het binnen is.</li>
+      <li>Vraagt Android om toestemming? Sta je browser dan toe om apps te installeren.</li>
+      <li>Tik op Installeren.</li>
+    </ol>
+    <p>Bijwerken gaat net zo: download de nieuwe versie en installeer die over de oude heen.</p>
+    <p>Lukt bijwerken niet? Maak eerst een back-up in de app. Verwijder je de app, dan ben je anders je gegevens kwijt.</p>
+  </section>
+</main>
+<footer>Deze apps staan niet in de Play Store.</footer>
+
+<script>
+  // Nieuwe versie? Maak eerst de release op GitHub en pas dan versie en apk hier aan.
+  // Is apk leeg, dan staat er "Binnenkort".
+  const releases = "https://github.com/Thirdpiglet/thirdpiglet/releases/download/";
+  const apps = [
+    {
+      naam: "TofCalendar",
+      beschrijving: "Een agenda voor je afspraken, met verjaardagen en sterfdagen.",
+      versie: "1.3", android: "8", grootte: "11 MB",
+      apk: releases + "tofcalendar-v1.3/TofCalendar-1.3.apk"
+    },
+    {
+      naam: "TofFotoEdit",
+      beschrijving: "Knip stukken uit foto's, haal de achtergrond weg of zet foto's op elkaar.",
+      versie: "2.7", android: "10", grootte: "", apk: ""
+    },
+    {
+      naam: "TofNotes",
+      beschrijving: "Notities typen, inspreken of overnemen uit een foto van een boek.",
+      versie: "2.2", android: "8", grootte: "24 MB",
+      apk: releases + "tofnotes-v2.2/TofNotes-2.2.apk"
+    },
+    {
+      naam: "TofRoute",
+      beschrijving: "Plan wandelroutes en leg je wandelingen vast, ook zonder internet.",
+      versie: "0.2", android: "10", grootte: "", apk: ""
+    },
+    {
+      naam: "Weerpluim",
+      beschrijving: "De temperatuurverwachting voor 15 dagen, ook als widget op je startscherm.",
+      versie: "1.0", android: "12", grootte: "", apk: ""
+    }
+  ];
+
+  const maak = (tag, tekst, klasse) => {
+    const el = document.createElement(tag);
+    if (tekst) el.textContent = tekst;
+    if (klasse) el.className = klasse;
+    return el;
+  };
+
+  for (const app of apps) {
+    const info = maak("div");
+    const meta = ["Android " + app.android + " of nieuwer"];
+    if (app.apk) meta.unshift("Versie " + app.versie, app.grootte);
+    info.append(maak("h3", app.naam), maak("p", app.beschrijving), maak("p", meta.join(", "), "meta"));
+
+    const actie = app.apk ? maak("a", "Download", "button") : maak("span", "Binnenkort", "soon");
+    if (app.apk) {
+      actie.href = app.apk;
+      actie.setAttribute("aria-label", "Download " + app.naam);
+    }
+    const rij = maak("li");
+    rij.append(info, actie);
+    document.getElementById("apps").append(rij);
+  }
+</script>
+</body>
+</html>
