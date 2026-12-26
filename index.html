@@ -21,10 +21,12 @@
   <noscript><p>Zet JavaScript aan om de apps te zien, of ga naar de <a href="https://github.com/Thirdpiglet/thirdpiglet/releases">downloads op GitHub</a>.</p></noscript>
 
   <section>
-    <h2>Zo installeer je een app</h2>
+    <h2 id="installeren">Zo installeer je een app</h2>
     <ol>
       <li>Open deze pagina op je Android-telefoon en tik op Download.</li>
-      <li>Open het bestand als het binnen is.</li>
+      <li>Zie je "Bestand kan schadelijk zijn"? Die waarschuwing geeft je browser bij apps van buiten de Play Store. Controleer of er thirdpiglet.nl staat en kies Toch downloaden.</li>
+      <li>Veeg van de bovenrand naar beneden en tik op de melding van de download. Geen melding? Tik in je browser op het menu (drie puntjes of streepjes) en kies Downloads.</li>
+      <li>Tik op het bestand. De naam eindigt op .apk.</li>
       <li>Vraagt Android om toestemming? Sta je browser dan toe om apps te installeren.</li>
       <li>Houdt je Samsung het tegen? Zet dan bij Instellingen, Beveiliging en privacy, "Automatische blokkering" even uit en na het installeren weer aan.</li>
       <li>Tik op Installeren.</li>
@@ -117,6 +119,27 @@
     }
     const rij = maak("li");
     rij.append(info, actie);
+    if (app.apk) {
+      // Een browser laat vaak niet zien waar de download blijft, dus dat vertellen we zelf.
+      const hulp = maak("div", "", "hulp");
+      hulp.hidden = true;
+      hulp.setAttribute("role", "status");
+      actie.addEventListener("click", () => {
+        if (!hulp.hidden) return;
+        const stappen = maak("ol");
+        for (const stap of [
+          'Zie je "Bestand kan schadelijk zijn"? Die waarschuwing geeft je browser bij apps van buiten de Play Store. Controleer of er thirdpiglet.nl staat en kies Toch downloaden.',
+          "Wacht tot het binnen is (" + app.grootte + "). Veeg van de bovenrand van je scherm naar beneden en tik op de melding van de download.",
+          "Geen melding? Tik in je browser op het menu (drie puntjes of streepjes) en kies Downloads.",
+          "Tik op " + app.apk.split("/").pop() + " en daarna op Installeren."
+        ]) stappen.append(maak("li", stap));
+        const meer = maak("a", "Lukt het niet? Bekijk alle stappen");
+        meer.href = "#installeren";
+        hulp.append(maak("strong", "Je download is gestart. Zo ga je verder:"), stappen, meer);
+        hulp.hidden = false;
+      });
+      rij.append(hulp);
+    }
     document.getElementById("apps").append(rij);
   }
 </script>
