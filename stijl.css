@@ -35,7 +35,7 @@ section { padding: 2.5rem 0 0; }
 ol { margin: 0 0 1rem; padding-left: 1.4rem; }
 li + li { margin-top: .4rem; }
 section p + p { margin-top: .75rem; }
-section p + ol { margin-top: .75rem; }
+section p + ol, section p + ul { margin-top: .75rem; }
 footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .925rem; }
 @media (max-width: 34rem) {
   header { padding-top: 2rem; }
