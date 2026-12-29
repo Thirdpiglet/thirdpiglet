@@ -32,6 +32,7 @@ a { color: var(--brick); }
 .hulp ol { margin: .5rem 0 .75rem; }
 .hulp p { margin-top: .5rem; }
 .soon { color: var(--muted); font-weight: 600; }
+.geen-download { max-width: 13rem; color: var(--muted); font-size: .925rem; }
 section { padding: 2.5rem 0 0; }
 ol { margin: 0 0 1rem; padding-left: 1.4rem; }
 li + li { margin-top: .4rem; }
@@ -42,6 +43,7 @@ footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-
   header { padding-top: 2rem; }
   .apps > li { grid-template-columns: 1fr; gap: .9rem; }
   .button { display: block; }
+  .geen-download { max-width: none; }
 }
 
 /* Pagina per app */

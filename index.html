@@ -72,6 +72,7 @@
 <script>
   // Nieuwe versie? Maak eerst de release op GitHub en pas dan versie en apk hier aan.
   // Is apk leeg, dan staat er "Binnenkort".
+  // Met geenDownload staat die tekst op de plek van de knop.
   const releases = "https://github.com/Thirdpiglet/thirdpiglet/releases/download/";
   // Google Formulier; de naam van de app moet daar precies zo in de lijst staan.
   const ideeen = "https://docs.google.com/forms/d/e/1FAIpQLScnOtKEXaHKMnH8JiR5D0iz4NuQF17i7R6uZxltcg3N0v_QKw/viewform?usp=pp_url&entry.1292826157=";
@@ -79,8 +80,7 @@
     {
       naam: "Beleggen",
       beschrijving: "Volg je aandelen, fondsen en dividend, ook als widget op je startscherm.",
-      versie: "1.0", android: "8", grootte: "9 MB",
-      apk: releases + "beleggen-v1.0/Beleggen-1.0.apk",
+      geenDownload: "Deze app gebruik ik alleen zelf. De koersen mag ik niet zomaar aan anderen doorgeven.",
       uitleg: "/beleggen/"
     },
     {
@@ -137,9 +137,12 @@
 
   for (const app of apps) {
     const info = maak("div");
-    const meta = ["Android " + app.android + " of nieuwer"];
-    if (app.apk) meta.unshift("Versie " + app.versie, app.grootte);
-    info.append(maak("h3", app.naam), maak("p", app.beschrijving), maak("p", meta.join(", "), "meta"));
+    info.append(maak("h3", app.naam), maak("p", app.beschrijving));
+    if (!app.geenDownload) {
+      const meta = ["Android " + app.android + " of nieuwer"];
+      if (app.apk) meta.unshift("Versie " + app.versie, app.grootte);
+      info.append(maak("p", meta.join(", "), "meta"));
+    }
     const links = maak("p", "", "meta links");
     const voegLinkToe = (tekst, adres, label) => {
       const link = maak("a", tekst);
@@ -154,7 +157,8 @@
     voegLinkToe("Idee doorgeven", ideeen + encodeURIComponent(app.naam), "Idee doorgeven voor " + app.naam);
     info.append(links);
 
-    const actie = app.apk ? maak("a", "Download", "button") : maak("span", "Binnenkort", "soon");
+    const actie = app.geenDownload ? maak("p", app.geenDownload, "geen-download")
+      : app.apk ? maak("a", "Download", "button") : maak("span", "Binnenkort", "soon");
     if (app.apk) {
       actie.href = app.apk;
       actie.setAttribute("aria-label", "Download " + app.naam);
