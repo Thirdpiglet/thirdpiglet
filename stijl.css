@@ -21,8 +21,12 @@ p { margin: 0; }
 header p { color: var(--muted); max-width: 32rem; }
 header p + p { margin-top: .6rem; }
 .apps { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--brick); }
-.apps > li { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1.5rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
-.apps.los { margin-top: 1rem; }
+.apps > li { display: grid; grid-template-columns: 3rem 1fr auto; gap: .5rem 1rem; align-items: center; padding: 1.35rem 0; border-bottom: 1px solid var(--line); }
+.apps.los { margin-top: .5rem; border-top: 0; }
+.apps.los > li { padding-bottom: 0; border-bottom: 0; }
+.icoon { display: block; width: 3rem; height: 3rem; border-radius: 28%; }
+.apps > li > .icoon { align-self: start; }
+.apps > li > .button { margin-left: .5rem; }
 .meta { color: var(--muted); font-size: .925rem; margin-top: .35rem; }
 .button { display: inline-block; padding: .7rem 1.15rem; border-radius: 4px; background: var(--brick); color: var(--on-brick); font-weight: 650; text-decoration: none; text-align: center; }
 .button:hover { text-decoration: underline; }
@@ -34,6 +38,11 @@ a { color: var(--brick); }
 .soon { color: var(--muted); font-weight: 600; }
 .geen-download { max-width: 13rem; color: var(--muted); font-size: .925rem; }
 section { padding: 2.5rem 0 0; }
+.vlak { margin-top: 2.5rem; padding: 1.5rem; border-radius: 12px; background: color-mix(in srgb, var(--brick) 8%, var(--bg)); }
+summary { cursor: pointer; padding: .5rem 0; }
+summary h2 { display: inline; }
+details[open] > summary { margin-bottom: .5rem; }
+.muur { height: 1rem; margin-top: 2rem; background: var(--brick); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 24'%3E%3Cpath d='M0 0h34v10H0zM0 12h15.5v10H0zM18.5 12H37v10H18.5z'/%3E%3C/svg%3E") 0 0 / auto 100%; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 37 24'%3E%3Cpath d='M0 0h34v10H0zM0 12h15.5v10H0zM18.5 12H37v10H18.5z'/%3E%3C/svg%3E") 0 0 / auto 100%; }
 ol { margin: 0 0 1rem; padding-left: 1.4rem; }
 li + li { margin-top: .4rem; }
 section p + p { margin-top: .75rem; }
@@ -41,8 +50,9 @@ section p + ol, section p + ul { margin-top: .75rem; }
 footer { padding-top: 2.5rem; padding-bottom: 2.5rem; color: var(--muted); font-size: .925rem; }
 @media (max-width: 34rem) {
   header { padding-top: 2rem; }
-  .apps > li { grid-template-columns: 1fr; gap: .9rem; }
-  .button { display: block; }
+  .apps > li { grid-template-columns: 3rem 1fr; gap: .9rem 1rem; }
+  .apps > li > .button, .apps > li > .soon, .apps > li > .geen-download { grid-column: 2; justify-self: start; margin-left: 0; }
+  .vlak { padding: 1.25rem 1rem; }
   .geen-download { max-width: none; }
 }
 
